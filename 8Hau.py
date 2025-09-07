@@ -23,6 +23,7 @@ nut = tk.Button(cua_so, text="Tìm trạng thái đích bằng BFS")
 nut.grid(row=1, column=0, columnspan=2, pady=10)
 
 hau_dat = set()
+hau_ket_qua = set()
 
 def ve_ban(ban, danh_sach=None, hau=None):
     ban.delete("all")
@@ -62,7 +63,7 @@ def hop_le(r, c, hau_set):
     return True
 
 def cap_nhat():
-    ve_ban(ban_phai, hau=hau_dat)
+    ve_ban(ban_phai, hau=hau_ket_qua)
     khong_an_toan = set()
     for r in range(CO):
         for c in range(CO):
@@ -89,8 +90,8 @@ def bfs_tim_trang_thai_dich():
         trang_thai_hien_tai, so_hau = queue.popleft()
         
         if so_hau == CO:
-            hau_dat.clear()
-            hau_dat.update(trang_thai_hien_tai)
+            hau_ket_qua.clear()
+            hau_ket_qua.update(trang_thai_hien_tai)
             cap_nhat()
             messagebox.showinfo("Thành công", "Đã tìm thấy giải pháp với 8 quân hậu!")
             return
@@ -108,8 +109,8 @@ def bfs_tim_trang_thai_dich():
                         da_tham.add(trang_thai_moi)
                         queue.append((trang_thai_moi, so_hau + 1))
     
-    hau_dat.clear()
-    hau_dat.update(trang_thai_tot_nhat)
+    hau_ket_qua.clear()
+    hau_ket_qua.update(trang_thai_tot_nhat)
     cap_nhat()
     
     if so_hau_tot_nhat == CO:
